@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Categories · Yelvian Pasta Odyssey</title>
+  <meta name="description" content="Browse the world of pasta by category – shapes, regions, sauces, and more.">
+  <!-- Fonts & premium feel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    /* ----- reset / base ----- */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #fbf7f0;
+      color: #1f1b17;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      padding: 0 1.5rem;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+    /* typography */
+    h1, h2, h3, h4, .serif {
+      font-family: 'Instrument Serif', serif;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+    }
+    .tagline {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      color: #7f6b5c;
+    }
+    /* ----- brand & palette ----- */
+    :root {
+      --primary: #c8492b;    /* terra-cotta */
+      --secondary: #2e4a3b;  /* olive leaf */
+      --accent: #c8a87c;     /* dried semolina */
+      --bg: #fbf7f0;
+      --surface: #ffffff;
+      --text: #1f1b17;
+      --muted: #6f5f52;
+      --border: #e5dcd2;
+      --shadow: 0 8px 24px rgba(0,0,0,0.04);
+    }
+    /* ----- header / navigation (field-guide style) ----- */
+    .site-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.8rem 0 1rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2.5rem;
+    }
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+    .brand-name {
+      font-family: 'Instrument Serif', serif;
+      font-size: 2.2rem;
+      line-height: 1;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+    .brand-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 400;
+      margin-left: 0.2rem;
+      border-left: 1px solid var(--border);
+      padding-left: 0.8rem;
+      letter-spacing: 0.02em;
+    }
+    .nav-primary {
+      display: flex;
+      gap: 2rem;
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+    .nav-primary a {
+      padding: 0.2rem 0;
+      border-bottom: 2px solid transparent;
+      transition: 0.2s;
+    }
+    .nav-primary a:hover { border-bottom-color: var(--primary); }
+    .nav-utility {
+      display: flex;
+      gap: 1.2rem;
+      align-items: center;
+    }
+    .search-icon {
+      font-size: 1.2rem;
+      opacity: 0.6;
+      cursor: default;
+    }
+    /* mobile nav */
+    .menu-toggle { display: none; }
+    @media (max-width: 780px) {
+      .nav-primary { display: none; width: 100%; flex-direction: column; gap: 0.5rem; padding: 1rem 0; }
+      .nav-primary.open { display: flex; }
+      .menu-toggle { display: inline-block; background: none; border: none; font-size: 1.8rem; cursor: pointer; color: var(--text); }
+      .site-header { flex-wrap: wrap; }
+      .brand { flex: 1; }
+    }
+
+    /* ----- Page Specific Styles (Categories) ----- */
+    .page-categories {
+      max-width: 1280px;
+      margin: 2rem auto 4rem;
+    }
+    .page-header {
+      margin-bottom: 2.5rem;
+    }
+    .page-header h1 {
+      font-size: 3.2rem;
+      line-height: 1.1;
+      margin-bottom: 0.3rem;
+    }
+    .page-header .subhead {
+      font-size: 1.2rem;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.2rem;
+      margin-bottom: 0.8rem;
+    }
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 2rem;
+    }
+    .category-card {
+      background: var(--surface);
+      border-radius: 4px;
+      box-shadow: var(--shadow);
+      padding: 1.8rem 1.8rem 2rem;
+      transition: 0.2s;
+      border: 1px solid var(--border);
+    }
+    .category-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.06);
+    }
+    .category-card .emoji-big {
+      font-size: 2.8rem;
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+    .category-card h3 {
+      font-family: 'Instrument Serif', serif;
+      font-size: 1.8rem;
+      font-weight: 400;
+      margin-bottom: 0.25rem;
+      color: var(--secondary);
+    }
+    .category-card .meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+      margin-bottom: 0.6rem;
+    }
+    .category-card p {
+      font-size: 0.95rem;
+      color: var(--text);
+      margin-bottom: 0.8rem;
+    }
+    .category-card .sub-list {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem 0.6rem;
+      margin-top: 0.4rem;
+    }
+    .category-card .sub-list li {
+      font-size: 0.8rem;
+      background: var(--bg);
+      padding: 0.1rem 0.7rem;
+      border-radius: 20px;
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .category-card .sub-list li:hover {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+      cursor: default;
+    }
+    .card-link {
+      display: inline-block;
+      margin-top: 0.6rem;
+      font-weight: 500;
+      color: var(--primary);
+      border-bottom: 1px solid transparent;
+      font-size: 0.9rem;
+    }
+    .card-link:hover { border-bottom-color: var(--primary); }
+
+    /* ----- footer – unique ----- */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 2.8rem 0 2rem;
+      margin-top: 3rem;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 2rem;
+    }
+    .footer-brand .brand-name { font-size: 1.8rem; }
+    .footer-brand p { color: var(--muted); max-width: 260px; font-size: 0.9rem; margin-top: 0.2rem; }
+    .footer-col h5 { font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.8rem; }
+    .footer-col a { display: block; font-size: 0.9rem; color: var(--muted); margin-bottom: 0.3rem; }
+    .footer-col a:hover { color: var(--text); }
+    .footer-bottom { grid-column: 1 / -1; border-top: 1px solid var(--border); padding-top: 1.5rem; display: flex; justify-content: space-between; flex-wrap: wrap; font-size: 0.75rem; color: var(--muted); }
+
+    @media (max-width: 900px) {
+      .site-footer { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .site-footer { grid-template-columns: 1fr; }
+      .brand-name { font-size: 1.8rem; }
+      .brand-sub { font-size: 0.6rem; padding-left: 0.4rem; }
+      .page-header h1 { font-size: 2.4rem; }
+      .category-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- header -->
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-name">Yelvian Pasta Odyssey</span>
+      <span class="brand-sub">the pasta almanac</span>
+    </div>
+    <nav class="nav-primary" id="navMenu">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="terms.html">Terms</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="cookies.html">Cookies</a>
+      <a href="disclaimer.html">Disclaimer</a>
+      <a href="categories.html" style="border-bottom-color: var(--primary);">Categories</a>
+    </nav>
+    <div class="nav-utility">
+      <span class="search-icon">🔍</span>
+      <button class="menu-toggle" id="menuToggle" aria-label="menu">☰</button>
+    </div>
+  </header>
+
+  <!-- CATEGORIES PAGE CONTENT -->
+  <section class="page-categories">
+    <div class="page-header">
+      <h1>Categories</h1>
+      <div class="subhead">Navigate the pasta universe — by shape, region, sauce, and craft.</div>
+    </div>
+
+    <div class="category-grid">
+
+      <!-- 1. Shapes -->
+      <div class="category-card">
+        <div class="emoji-big">🍝</div>
+        <h3>Shapes</h3>
+        <div class="meta">62 varieties</div>
+        <p>From long strands to whimsical cuts, explore the architecture of pasta.</p>
+        <ul class="sub-list">
+          <li>Spaghetti</li><li>Fusilli</li><li>Penne</li><li>Orecchiette</li><li>Farfalle</li>
+        </ul>
+        <a href="#" class="card-link">Explore shapes →</a>
+      </div>
+
+      <!-- 2. Regions -->
+      <div class="category-card">
+        <div class="emoji-big">🇮🇹</div>
+        <h3>Regions</h3>
+        <div class="meta">20 Italian regions + beyond</div>
+        <p>Terroir, tradition, and the local pasta dialects of every corner.</p>
+        <ul class="sub-list">
+          <li>Emilia-Romagna</li><li>Campania</li><li>Lazio</li><li>Puglia</li><li>Sicily</li>
+        </ul>
+        <a href="#" class="card-link">Discover regions →</a>
+      </div>
+
+      <!-- 3. Sauces -->
+      <div class="category-card">
+        <div class="emoji-big">🥫</div>
+        <h3>Sauces</h3>
+        <div class="meta">classic & contemporary</div>
+        <p>From ragù to pesto, the sauces that define a dish.</p>
+        <ul class="sub-list">
+          <li>Tomato</li><li>Pesto</li><li>Carbonara</li><li>Bolognese</li><li>Alfredo</li>
+        </ul>
+        <a href="#" class="card-link">Sauce library →</a>
+      </div>
+
+      <!-- 4. Techniques -->
+      <div class="category-card">
+        <div class="emoji-big">👨‍🍳</div>
+        <h3>Techniques</h3>
+        <div class="meta">craft & science</div>
+        <p>Kneading, extruding, rolling, and drying — the art of pasta making.</p>
+        <ul class="sub-list">
+          <li>Fresh pasta</li><li>Dried pasta</li><li>Stuffed pasta</li><li>Hand-pulled</li>
+        </ul>
+        <a href="#" class="card-link">Learn techniques →</a>
+      </div>
+
+      <!-- 5. Ingredients -->
+      <div class="category-card">
+        <div class="emoji-big">🌾</div>
+        <h3>Ingredients</h3>
+        <div class="meta">flour, water, eggs & more</div>
+        <p>Semolina, farina, whole wheat, and the alchemy of dough.</p>
+        <ul class="sub-list">
+          <li>Semolina</li><li>00 flour</li><li>Eggs</li><li>Durum wheat</li><li>Spelt</li>
+        </ul>
+        <a href="#" class="card-link">Ingredient guide →</a>
+      </div>
+
+      <!-- 6. History & Culture -->
+      <div class="category-card">
+        <div class="emoji-big">📜</div>
+        <h3>History & Culture</h3>
+        <div class="meta">stories & folklore</div>
+        <p>The journey of pasta from antiquity to the modern table.</p>
+        <ul class="sub-list">
+          <li>Origins</li><li>Myths</li><li>Trade routes</li><li>Pasta in art</li>
+        </ul>
+        <a href="#" class="card-link">Read stories →</a>
+      </div>
+
+      <!-- 7. Recipes -->
+      <div class="category-card">
+        <div class="emoji-big">📖</div>
+        <h3>Recipes</h3>
+        <div class="meta">tested & treasured</div>
+        <p>Step-by-step creations from the Yelvian test kitchen.</p>
+        <ul class="sub-list">
+          <li>Classic carbonara</li><li>Pesto alla genovese</li><li>Lasagna</li><li>Gnocchi</li>
+        </ul>
+        <a href="#" class="card-link">Browse recipes →</a>
+      </div>
+
+      <!-- 8. Equipment -->
+      <div class="category-card">
+        <div class="emoji-big">⚙️</div>
+        <h3>Equipment</h3>
+        <div class="meta">tools of the trade</div>
+        <p>From rolling pins to extruders, the gear that shapes pasta.</p>
+        <ul class="sub-list">
+          <li>Pasta roller</li><li>Guitar cutter</li><li>Chitarra</li><li>Molds</li>
+        </ul>
+        <a href="#" class="card-link">Shop & guide →</a>
+      </div>
+
+    </div>
+
+    <!-- quick legal / meta links (simulated) -->
+    <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:1rem; margin:3rem 0 1rem; background:var(--surface); padding:1.5rem; border-radius:2px; box-shadow: var(--shadow);">
+      <a href="#">Privacy Policy</a><a href="#">Terms & Conditions</a><a href="#">Cookie Policy</a><a href="#">Disclaimer</a><a href="#">Editorial Policy</a><a href="#">Authors</a><a href="#">Archive</a><a href="#">Resources</a><a href="#">FAQ</a><a href="#">Sitemap</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <span class="brand-name">Yelvian Pasta Odyssey</span>
+      <p>Exploring the culture, craft, and cuisine of pasta — one shape at a time.</p>
+    </div>
+    <div class="footer-col"><h5>Navigate</h5><a href="#">Field Guide</a><a href="#">Archive</a><a href="#">Regions</a><a href="#">About</a></div>
+    <div class="footer-col"><h5>Resources</h5><a href="#">Glossary</a><a href="#">Test Kitchen</a><a href="#">Maps</a><a href="#">Reading List</a></div>
+    <div class="footer-col"><h5>Legal</h5><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookies</a><a href="#">Disclaimer</a></div>
+    <div class="footer-bottom"><span>© 2026 Yelvian Pasta Odyssey. All rights reserved.</span><span>An independent publication · ISSN 3050-8743</span></div>
+  </footer>
+
+</div>
+
+<script>
+  // mobile menu toggle
+  const toggle = document.getElementById('menuToggle');
+  const nav = document.getElementById('navMenu');
+  toggle.addEventListener('click', () => { nav.classList.toggle('open'); });
+</script>
+</body>
+</html>

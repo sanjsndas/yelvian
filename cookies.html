@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cookies Policy · Yelvian Pasta Odyssey</title>
+  <meta name="description" content="Cookies Policy for Yelvian Pasta Odyssey – how we use cookies, your choices, and our commitment to transparency." />
+  <!-- Fonts & premium feel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+  <style>
+    /* ----- reset / base ----- */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #fbf7f0;
+      color: #1f1b17;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      padding: 0 1.5rem;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+    h1, h2, h3, h4, .serif {
+      font-family: 'Instrument Serif', serif;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+    }
+    .tagline {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      color: #7f6b5c;
+    }
+    :root {
+      --primary: #c8492b;
+      --secondary: #2e4a3b;
+      --accent: #c8a87c;
+      --bg: #fbf7f0;
+      --surface: #ffffff;
+      --text: #1f1b17;
+      --muted: #6f5f52;
+      --border: #e5dcd2;
+      --shadow: 0 8px 24px rgba(0,0,0,0.04);
+    }
+    /* ----- header (field-guide style) ----- */
+    .site-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.8rem 0 1rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2.5rem;
+    }
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+    .brand-name {
+      font-family: 'Instrument Serif', serif;
+      font-size: 2.2rem;
+      line-height: 1;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+    .brand-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 400;
+      margin-left: 0.2rem;
+      border-left: 1px solid var(--border);
+      padding-left: 0.8rem;
+      letter-spacing: 0.02em;
+    }
+    .nav-primary {
+      display: flex;
+      gap: 2rem;
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+    .nav-primary a {
+      padding: 0.2rem 0;
+      border-bottom: 2px solid transparent;
+      transition: 0.2s;
+    }
+    .nav-primary a:hover { border-bottom-color: var(--primary); }
+    .nav-utility {
+      display: flex;
+      gap: 1.2rem;
+      align-items: center;
+    }
+    .search-icon { font-size: 1.2rem; opacity: 0.6; cursor: default; }
+    .menu-toggle { display: none; }
+    @media (max-width: 780px) {
+      .nav-primary { display: none; width: 100%; flex-direction: column; gap: 0.5rem; padding: 1rem 0; }
+      .nav-primary.open { display: flex; }
+      .menu-toggle { display: inline-block; background: none; border: none; font-size: 1.8rem; cursor: pointer; color: var(--text); }
+      .site-header { flex-wrap: wrap; }
+      .brand { flex: 1; }
+    }
+    /* ----- cookies page (clean, editorial) ----- */
+    .privacy-page {
+      max-width: 820px;
+      margin: 2.5rem auto 4rem;
+      background: var(--surface);
+      padding: 2.8rem 3.2rem;
+      box-shadow: var(--shadow);
+      border-radius: 2px;
+    }
+    .privacy-page h1 {
+      font-size: 3rem;
+      line-height: 1.1;
+      margin-bottom: 0.25rem;
+    }
+    .privacy-page .subhead {
+      font-size: 1.1rem;
+      color: var(--muted);
+      margin-bottom: 1.8rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1rem;
+    }
+    .privacy-page h2 {
+      font-size: 1.8rem;
+      margin: 2.2rem 0 0.6rem;
+      font-family: 'Instrument Serif', serif;
+      font-weight: 400;
+    }
+    .privacy-page h3 {
+      font-size: 1.2rem;
+      margin: 1.6rem 0 0.3rem;
+      font-weight: 600;
+    }
+    .privacy-page p {
+      margin-bottom: 1rem;
+      color: #2c2520;
+    }
+    .privacy-page ul, .privacy-page ol {
+      margin: 0.8rem 0 1.2rem 1.6rem;
+    }
+    .privacy-page li {
+      margin-bottom: 0.4rem;
+    }
+    .privacy-page .highlight-box {
+      background: #f4efe8;
+      padding: 1.2rem 1.8rem;
+      border-left: 4px solid var(--accent);
+      margin: 1.6rem 0;
+      border-radius: 0 2px 2px 0;
+    }
+    .privacy-page .highlight-box strong {
+      color: var(--primary);
+    }
+    .privacy-page table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.6rem 0;
+      font-size: 0.9rem;
+    }
+    .privacy-page td, .privacy-page th {
+      border: 1px solid var(--border);
+      padding: 0.6rem 0.8rem;
+      text-align: left;
+    }
+    .privacy-page th {
+      background: #f4efe8;
+      font-weight: 600;
+    }
+    .privacy-page .breadcrumb {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+    .privacy-page .btn-outline {
+      display: inline-block;
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      padding: 0.3rem 1.2rem;
+      border-radius: 30px;
+      font-size: 0.75rem;
+      transition: 0.2s;
+    }
+    .privacy-page .btn-outline:hover {
+      background: var(--primary);
+      color: white;
+    }
+    /* cookie preference box */
+    .cookie-pref-box {
+      background: #f4efe8;
+      border-radius: 12px;
+      padding: 1.5rem 2rem;
+      margin: 2rem 0 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .cookie-pref-box .label {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .cookie-pref-box .toggle-group {
+      display: flex;
+      gap: 0.8rem;
+      align-items: center;
+    }
+    .cookie-pref-box .toggle-badge {
+      background: white;
+      padding: 0.25rem 0.9rem;
+      border-radius: 30px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      cursor: default;
+    }
+    .cookie-pref-box .toggle-badge.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+    /* footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 2.8rem 0 2rem;
+      margin-top: 3rem;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 2rem;
+    }
+    .footer-brand .brand-name { font-size: 1.8rem; }
+    .footer-brand p { color: var(--muted); max-width: 260px; font-size: 0.9rem; margin-top: 0.2rem; }
+    .footer-col h5 { font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.8rem; }
+    .footer-col a { display: block; font-size: 0.9rem; color: var(--muted); margin-bottom: 0.3rem; }
+    .footer-col a:hover { color: var(--text); }
+    .footer-bottom { grid-column: 1 / -1; border-top: 1px solid var(--border); padding-top: 1.5rem; display: flex; justify-content: space-between; flex-wrap: wrap; font-size: 0.75rem; color: var(--muted); }
+    @media (max-width: 900px) {
+      .site-footer { grid-template-columns: 1fr 1fr; }
+      .privacy-page { padding: 1.8rem; }
+    }
+    @media (max-width: 600px) {
+      .site-footer { grid-template-columns: 1fr; }
+      .brand-name { font-size: 1.8rem; }
+      .privacy-page h1 { font-size: 2.4rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- header (identical to main) -->
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-name">Yelvian Pasta Odyssey</span>
+      <span class="brand-sub">the pasta almanac</span>
+    </div>
+    <nav class="nav-primary" id="navMenu">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="terms.html">Terms Of Privacy</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="cookies.html">Cookies Policy</a>
+      <a href="disclaimer.html">Disclaimer</a>
+      <a href="categories.html">Categories</a>
+    </nav>
+    <div class="nav-utility">
+      <span class="search-icon">🔍</span>
+      <button class="menu-toggle" id="menuToggle" aria-label="menu">☰</button>
+    </div>
+  </header>
+
+  <!-- COOKIES POLICY PAGE (dedicated) -->
+  <section class="privacy-page" id="cookies-policy">
+    <div class="breadcrumb">← <a href="index.html" style="color:var(--primary);">Back to Almanac</a></div>
+    <h1>Cookies Policy</h1>
+    <div class="subhead">Last updated: 19 August 2026 · Yelvian Pasta Odyssey — transparent about cookies.</div>
+
+    <p>This Cookies Policy explains what cookies are, how we use them on the Yelvian Pasta Odyssey website, and your choices regarding their use. By continuing to browse our site, you agree to our use of cookies as described below, unless you have configured your browser to reject them.</p>
+
+    <h2>What are cookies?</h2>
+    <p>Cookies are small text files that are stored on your device (computer, tablet, or mobile) when you visit a website. They are widely used to make websites work more efficiently, improve user experience, and provide information to the site owners.</p>
+
+    <h2>How we use cookies</h2>
+    <p>We use a minimal set of cookies to ensure the proper functioning of our website, to remember your preferences, and to gather anonymous usage statistics. We do not use cookies for targeted advertising or to track you across third-party sites.</p>
+
+    <div class="highlight-box">
+      <strong>🍪 We believe in minimal, respectful cookies.</strong> Our cookie usage is limited to what is strictly necessary for functionality and performance, and we never sell or share cookie data with third parties for marketing purposes.
+    </div>
+
+    <h2>Types of cookies we use</h2>
+    <table>
+      <thead><tr><th>Cookie Type</th><th>Purpose</th><th>Duration</th></tr></thead>
+      <tbody>
+        <tr><td>Essential / Strictly Necessary</td><td>Enable core functionality like page navigation and access to secure areas. The site cannot function properly without these.</td><td>Session / persistent</td></tr>
+        <tr><td>Preference / Functionality</td><td>Remember your choices (e.g., language preference, dark mode) to enhance your experience.</td><td>Up to 12 months</td></tr>
+        <tr><td>Analytics (self-hosted)</td><td>Collect anonymous information about how visitors use our site, such as most visited pages and time spent. We use this data to improve our content.</td><td>Up to 24 months</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Your cookie preferences</h2>
+    <p>You can manage or disable cookies at any time through your browser settings. Most browsers allow you to block or delete cookies, but please note that disabling essential cookies may affect the functionality of our website.</p>
+
+    <div class="cookie-pref-box">
+      <span class="label">🍪 Current cookie status</span>
+      <div class="toggle-group">
+        <span class="toggle-badge active">Essential: enabled</span>
+        <span class="toggle-badge active">Preferences: enabled</span>
+        <span class="toggle-badge active">Analytics: enabled</span>
+      </div>
+      <span style="font-size:0.8rem; color:var(--muted);">You can adjust this in your browser settings.</span>
+    </div>
+
+    <h2>Third-party cookies</h2>
+    <p>We do not use third-party advertising cookies. However, some embedded content (e.g., YouTube videos, social media links) may set their own cookies. We recommend checking the privacy and cookie policies of those third-party services before interacting with them.</p>
+
+    <h2>Changes to this Cookies Policy</h2>
+    <p>We may update this policy occasionally to reflect changes in our practices or for legal reasons. The “last updated” date at the top of this page indicates when the policy was revised. We encourage you to review this page periodically.</p>
+
+    <h2>Contact us</h2>
+    <p>If you have any questions about our use of cookies, please feel free to reach out:</p>
+    <ul>
+      <li>Email: <strong>hello@yelvianpasta.com</strong></li>
+      <li>Editorial office: <em>Yelvian Pasta Odyssey, Via delle Paste 12, 00100 Yelvia, Italy</em></li>
+    </ul>
+
+    <p style="margin-top:2rem; font-size:0.85rem; color:var(--muted);">This Cookies Policy is part of our broader commitment to transparency and data protection.</p>
+  </section>
+
+  <!-- FOOTER (consistent) -->
+  <footer class="site-footer">
+    <div class="footer-brand"><span class="brand-name" style="font-size:1.8rem;">Yelvian Pasta Odyssey</span><p>Exploring the culture, craft, and cuisine of pasta — one shape at a time.</p></div>
+    <div class="footer-col"><h5>Navigate</h5><a href="#">Field Guide</a><a href="#">Archive</a><a href="#">Regions</a><a href="#">About</a></div>
+    <div class="footer-col"><h5>Resources</h5><a href="#">Glossary</a><a href="#">Test Kitchen</a><a href="#">Maps</a><a href="#">Reading List</a></div>
+    <div class="footer-col"><h5>Legal</h5><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookies</a><a href="#">Disclaimer</a></div>
+    <div class="footer-bottom"><span>© 2026 Yelvian Pasta Odyssey. All rights reserved.</span><span>An independent publication · ISSN 3050-8743</span></div>
+  </footer>
+
+</div>
+<script>
+  // mobile menu toggle
+  const toggle = document.getElementById('menuToggle');
+  const nav = document.getElementById('navMenu');
+  toggle.addEventListener('click', () => { nav.classList.toggle('open'); });
+</script>
+</body>
+</html>
